@@ -4,6 +4,14 @@ plugins {
 
     // https://developer.android.com/develop/ui/compose/compiler
     alias(libs.plugins.kotlin.compose)
+
+    /// Dependency Injection
+    /// https://developer.android.com/training/dependency-injection/hilt-android
+    alias(libs.plugins.hilt.android)
+
+    /// KSP
+    /// https://developer.android.com/build/migrate-to-ksp#add-ksp
+    alias(libs.plugins.ksp)
 }
 
 android {
@@ -19,7 +27,8 @@ android {
         versionCode = 1
         versionName = "0.1.0-alpha"
 
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        // https://developer.android.com/training/dependency-injection/hilt-testing#testing-dependencies
+        testInstrumentationRunner = "com.keymatchclovis.fig.HiltTestRunner"
     }
 
     buildTypes {
@@ -53,6 +62,12 @@ dependencies {
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(platform(libs.androidx.compose.bom))
 
+    /// Dependency Injection
+    /// https://developer.android.com/training/dependency-injection/hilt-android
+    implementation(libs.hilt.android)
+    ksp(libs.hilt.android.compiler)
+    androidTestImplementation(libs.hilt.android.testing)
+
     /// https://developer.android.com/develop/ui/compose/setup#kotlin
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.compose.ui.tooling.preview)
@@ -63,4 +78,9 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     // Optional - integration with activities
     implementation(libs.androidx.activity.compose)
+
+    /// Room
+    /// https://developer.android.com/training/data-storage/room/
+    implementation(libs.androidx.room.runtime)
+    ksp(libs.androidx.room.compiler)
 }
